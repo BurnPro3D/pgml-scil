@@ -1,10 +1,10 @@
 apiVersion: batch/v1
 kind: Job
 metadata:
-  name: pgml-firetec-s3-job
+  name: pgml-firetec-s3-upload-job
   namespace: ndp
   labels:
-    app: pgml-firetec-s3-job
+    app: pgml-firetec-s3-upload-job
 spec:
   completions: 3
   parallelism: 3
@@ -14,7 +14,7 @@ spec:
   template:
     metadata:
       labels:
-        app: pgml-firetec-s3-job
+        app: pgml-firetec-s3-upload-job
     spec:
       containers:
       - name: pgml-firetec
@@ -30,7 +30,7 @@ spec:
           idx=$JOB_COMPLETION_INDEX
           echo "Running experiment: ${params[$idx]}"
           python ndp-cat1/train.py --config /config/firetec_256x256.yaml --output-dir /runs \
-            --stores s3://ndp-cat1/firetec/TestRun-256x256-CPU-N16.zarr ${params[$idx]} &&
+            --stores s3://ndp-cat1/firetec/TestRun-256x256-CPU-N16/TestRun-256x256-CPU-N16.zarr ${params[$idx]} &&
             for run_dir in /runs/*/; do python ndp-cat1/evaluate.py --run-dir "$run_dir"; done
           status=$?
           for run_dir in /runs/*/; do

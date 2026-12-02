@@ -15,7 +15,7 @@
 #       --stores /data/TestRun-256x256-CPU-N16.zarr --max-epochs 50
 #
 # Stores read from S3 or Pelican need no mount, for example the public copy of
-# the test run: --stores s3://ndp-cat1/firetec/TestRun-256x256-CPU-N16.zarr
+# the test run: --stores s3://ndp-cat1/firetec/TestRun-256x256-CPU-N16/TestRun-256x256-CPU-N16.zarr
 
 FROM nvidia/cuda:13.0.0-devel-ubuntu24.04
 

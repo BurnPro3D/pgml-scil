@@ -95,7 +95,7 @@ A store is named by a path or by a URL, so switching is a change to `stores` in 
 
 ```yaml
 stores:
-  - s3://ndp-cat1/firetec/TestRun-256x256-CPU-N16.zarr
+  - s3://ndp-cat1/firetec/TestRun-256x256-CPU-N16/TestRun-256x256-CPU-N16.zarr
   # or, through the OSDF or another Pelican federation:
   # - osdf:///<namespace>/<path>/TestRun-256x256-CPU-N16.zarr
   # - pelican://<federation host>/<namespace>/<path>/TestRun-256x256-CPU-N16.zarr
@@ -147,7 +147,7 @@ Run with s3 backend store:
 docker run --rm \
   -v "$PWD/ndp-cat1/runs:/workspace/pgml/ndp-cat1/runs" \
   pgml-ndp --config ndp-cat1/configs/firetec_256x256.yaml \
-  --stores s3://ndp-cat1/firetec/TestRun-256x256-CPU-N16.zarr --max-epochs 1
+  --stores s3://ndp-cat1/firetec/TestRun-256x256-CPU-N16/TestRun-256x256-CPU-N16.zarr --max-epochs 1
 ```
 
 Arguments after the image name override the configuration's values, as on the command line.
@@ -199,9 +199,6 @@ Run a job on the `ndp` namespace with s3 data backend with no upload:
 ```
 kubectl apply -f ndp-cat1/kubernetes/job-s3.yaml
 ```
-
-Both manifests create the Job `pgml-firetec-s3-job`, so delete the previous one
-before starting either: `kubectl delete job pgml-firetec-s3-job -n ndp --ignore-not-found`.
 
 The results are under `pgml/runs/`, which anyone can read, so downloading a run
 folder needs no keys:
