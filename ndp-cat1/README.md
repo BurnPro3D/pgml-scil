@@ -119,7 +119,7 @@ ignored for paths on disk.
   from the federation's caches by default: `direct_reads: true` reads from the
   origin, and `preferred_caches: [...]` tries those caches first.
 
-`zarr_format` is the stores' Zarr format, 2 or 3 (firetec_to_zarr.py writes 2
+`zarr_format` is the stores' Zarr format, 2 or 3 ([firetec_to_zarr.py](https://github.com/national-data-platform/FIRETEC/blob/main/TOOLS/Postprocessing-Zarr/firetec_to_zarr.py) writes 2
 unless it is asked for 3). With `null`, Zarr detects it: it asks for format 3
 metadata and, when the store answers "not found", reads format 2.
 
@@ -150,7 +150,30 @@ docker run --rm \
   --stores s3://ndp-cat1/firetec/TestRun-256x256-CPU-N16/TestRun-256x256-CPU-N16.zarr --max-epochs 1
 ```
 
+Run with Pelican backend store:
+```
+docker run --rm \
+  --mount type=bind,src="$HOME/.config/pelican/ndp-private.jwt",dst=/run/secrets/pelican-token,readonly \
+  -e BEARER_TOKEN_FILE=/run/secrets/pelican-token \
+  -v "$PWD/ndp-cat1/runs:/workspace/pgml/ndp-cat1/runs" \
+  pgml-ndp --config ndp-cat1/configs/firetec_256x256.yaml \
+  --stores pelican://osg-htc.org/ndp/private/ndp-cat1-firetec/TestRun-256x256-CPU-N16/TestRun-256x256-CPU-N16.zarr --max-epochs 1
+```
+
 Arguments after the image name override the configuration's values, as on the command line.
+
+Some extra steps for Pelican:
+  1. Login in once to get a Pelican token:
+  ```
+  pelican credentials token setup --read pelican://osg-htc.org/ndp/private/ndp-cat1-firetec/TestRun-256x256-CPU-N16/TestRun-256x256-CPU-N16.zarr
+  ```
+
+  2. Save a fresh token before each run
+  ```
+  pelican token fetch --read pelican://osg-htc.org/ndp/private/ndp-cat1-firetec/TestRun-256x256-CPU-N16/TestRun-256x256-CPU-N16.zarr > ~/.config/pelican/ndp-private.jwt
+  ```
+
+### Pushing to image registry
 
 Build and push to container registry on https://gitlab.nrp-nautilus.io/ndp/ndp-cat1,
 with a new tag for every code change (the Jobs run `v0.3.0` now):
